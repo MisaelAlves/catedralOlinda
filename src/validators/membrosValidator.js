@@ -16,15 +16,21 @@ function validarMembro(dados) {
   const validation = createValidationResult();
 
   if (!dados.igreja_id || Number(dados.igreja_id) <= 0) {
-    validation.add('igreja_id', 'Igreja e obrigatoria e deve ser valida.', 'required');
+    validation.add('igreja_id', 'Igreja é obrigatória e deve ser válida.', 'required');
   }
 
   if (!dados.nome || String(dados.nome).trim() === '') {
-    validation.add('nome', 'Nome e obrigatorio.', 'required');
+    validation.add('nome', 'Nome é obrigatorio.', 'required');
   }
 
-  if (dados.cargo && String(dados.cargo).trim().length > 100) {
-    validation.add('cargo', 'Cargo deve ter no maximo 100 caracteres.', 'invalid_length');
+  if(dados.cpf === '') {
+    validation.add('cpf', 'CPF é obrigatório.', 'required');
+  }
+
+  if (!dados.cargo || String(dados.cargo).trim() === '') {
+    validation.add('cargo', 'Cargo é obrigatório.', 'required');
+  } else if (String(dados.cargo).trim().length > 100) {
+    validation.add('cargo', 'Cargo deve ter no máximo 100 caracteres.', 'invalid_length');
   }
 
   if (dados.uf && String(dados.uf).trim().length !== 2) {
@@ -59,7 +65,7 @@ function validarMembro(dados) {
   if (dados.cpf) {
     const cpf = somenteDigitos(dados.cpf);
     if (cpf.length !== 11) {
-      validation.add('cpf', 'CPF deve ter 11 digitos.', 'invalid_format');
+      validation.add('cpf', 'CPF deve ter 11 digitos númericos.', 'invalid_format');
     }
   }
 
@@ -70,32 +76,34 @@ function validarMembro(dados) {
     }
   }
 
-  if (
-    dados.sexo &&
-    !['Masculino', 'Feminino', 'Outro'].includes(String(dados.sexo))
-  ) {
+  if (!dados.sexo || String(dados.sexo).trim() === '') {
+    validation.add('sexo', 'Sexo é obrigatório.', 'required');
+  } else if (!['Masculino', 'Feminino', 'Outro'].includes(String(dados.sexo))) {
     validation.add('sexo', 'Sexo invalido.', 'invalid_value');
   }
-
-  if (
-    dados.estado_civil &&
-    !['Solteiro', 'Casado', 'Divorciado', 'Viuvo', 'Viuva'].includes(String(dados.estado_civil))
-  ) {
+  
+  if (!dados.estado_civil || String(dados.estado_civil).trim() === '') {
+    validation.add('estado_civil', 'Estado civil é obrigatório.', 'required');
+  } else if (!['solteiro', 'casado', 'divorciado', 'viuvo', 'viuva', 'separado', 'desquitado'].includes(String(dados.estado_civil))) {
     validation.add('estado_civil', 'Estado civil invalido.', 'invalid_value');
   }
 
-  if (
-    dados.status &&
-    !['Ativo', 'Inativo', 'Congregado', 'Visitante'].includes(String(dados.status))
-  ) {
+  if (!dados.status || String(dados.status).trim() === '') {
+    validation.add('status', 'Status é obrigatório.', 'required');
+  } else if (!['ativo', 'inativo', 'pendente'].includes(String(dados.status))) {
     validation.add('status', 'Status invalido.', 'invalid_value');
   }
 
-  if (
-    dados.imprimir_cartao !== undefined &&
-    ![0, 1, true, false].includes(dados.imprimir_cartao)
-  ) {
+  if (dados.cargo && !['pastor', 'evangelista', 'presbitero', 'diacono', 'trabalhador', 'missionario', 'auxiliar', 'membro'].includes(String(dados.cargo))) {
+    validation.add('cargo', 'Cargo invalido.', 'invalid_value');
+  }
+
+  if (dados.imprimir_cartao !== undefined && ![0, 1, true, false].includes(dados.imprimir_cartao)) {
     validation.add('imprimir_cartao', 'Imprimir cartao deve ser 0, 1, true ou false.', 'invalid_value');
+  }
+
+  if (!dados.data_nascimento || String(dados.data_nascimento).trim() === '') {
+    validation.add('data_nascimento', 'Data de nascimento é obrigatória.', 'required');
   }
 
   const camposDeData = [
@@ -117,6 +125,45 @@ function validarMembro(dados) {
   if (dados.observacao && String(dados.observacao).trim().length > 500) {
     validation.add('observacao', 'Observacao deve ter no maximo 500 caracteres.', 'invalid_length');
   }
+
+
+   let familia = {};
+  try {
+    familia = JSON.parse(dados.json_dados || '{}');
+    if (!familia || typeof familia !== 'object' || Array.isArray(familia)) familia = {};
+  } catch {
+    validation.add('tem_filhos', 'Dados dos filhos inválidos.', 'invalid_format');
+  }
+
+  if (!['sim', 'nao'].includes(familia.tem_filhos)) {
+    validation.add('tem_filhos', 'Informe se tem filhos.', 'required');
+  } else if (familia.tem_filhos === 'sim') {
+    const quantidade = Number(familia.quantidade_filhos);
+    if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 20) {
+      validation.add('quantidade_filhos', 'Informe uma quantidade inteira de filhos entre 1 e 20.', 'invalid_value');
+    } else {
+      const filhos = Array.isArray(familia.filhos) ? familia.filhos : [];
+      if (filhos.length !== quantidade) {
+        validation.add('quantidade_filhos', 'Preencha os dados de todos os filhos informados.', 'invalid_length');
+      }
+      for (let i = 0; i < quantidade; i++) {
+        const filho = filhos[i] || {};
+        const numero = i + 1;
+        if (!filho.nome || String(filho.nome).trim() === '') {
+          validation.add(`nome_filho_${numero}`, `Nome do filho ${numero} é obrigatório.`, 'required');
+        }
+        if (!filho.data_nascimento || String(filho.data_nascimento).trim() === '') {
+          validation.add(`nascimento_filho_${numero}`, `Data de nascimento do filho ${numero} é obrigatória.`, 'required');
+        } else if (!validarData(filho.data_nascimento)) {
+          validation.add(`nascimento_filho_${numero}`, `Data de nascimento do filho ${numero} deve estar no formato AAAA-MM-DD.`, 'invalid_format');
+        }
+        if (!['Masculino', 'Feminino'].includes(filho.sexo)) {
+          validation.add(`sexo_filho_${numero}`, `Selecione o sexo do filho ${numero}.`, 'invalid_value');
+        }
+      }
+    }
+  }
+  
 
   return validation.toJSON();
 }

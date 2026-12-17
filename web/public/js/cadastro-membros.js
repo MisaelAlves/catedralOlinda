@@ -2,6 +2,8 @@ const formMembro = document.getElementById("cadastro_membro");
 const igrejaSelect = document.getElementById("membro_igreja_id");
 const btnLimparMembro = document.getElementById("btn_limpar_membro");
 const statusMembro = document.getElementById("cadastro_membro_status");
+const campoCpf = formMembro.querySelector('[name="cpf"]');
+
 
 function getElectronBridge() {
   return typeof window.getElectronAPI === "function" ? window.getElectronAPI() : null;
@@ -45,6 +47,19 @@ function applyValidationFeedbackMembro(validation) {
 }
 
 function mapearPayloadMembro(dados) {
+  const quantidade = Number(dados.quantidade_filhos);
+  const filhos = [];
+
+  if (dados.tem_filhos === "sim" && Number.isInteger(quantidade) && quantidade >= 1 && quantidade <= 20) {
+    for (let i = 1; i <= quantidade; i++) {
+      filhos.push({
+        nome: String(dados[`nome_filho_${i}`] || "").trim(),
+        data_nascimento: String(dados[`nascimento_filho_${i}`] || "").trim(),
+        sexo: String(dados[`sexo_filho_${i}`] || "").trim()
+      });
+    }
+  }
+
   return {
     igreja_id: Number(dados.igreja_id),
     nome: String(dados.nome || "").trim(),
@@ -53,13 +68,13 @@ function mapearPayloadMembro(dados) {
     bairro: "",
     cidade: "",
     uf: "",
-    cep: "",
+    cep: String(dados.cep || "").replace(/\D/g, ""),
     numero: "",
-    telefone: String(dados.telefone || "").trim(),
-    celular: String(dados.celular || "").trim(),
+    telefone: String(dados.telefone || "").replace(/\D/g, ""),
+    celular: String(dados.celular || "").replace(/\D/g, ""),
     email: "",
     rg: String(dados.rg || "").trim(),
-    cpf: String(dados.cpf || "").trim(),
+    cpf: String(dados.cpf || "").replace(/\D/g, ""),
     titulo_eleitor: "",
     sexo: String(dados.sexo || "").trim(),
     data_nascimento: String(dados.data_nascimento || "").trim(),
@@ -69,12 +84,15 @@ function mapearPayloadMembro(dados) {
     data_casamento: "",
     data_batismo: "",
     observacao: String(dados.observacao || "").trim(),
-    status: String(dados.status || "Ativo").trim(),
+    status: String(dados.status || "").trim(),
     imprimir_cartao: 0,
     json_dados: JSON.stringify({
       ministerio: String(dados.ministerio_extra || "").trim(),
       orgao_emissor: String(dados.orgao_emissor_extra || "").trim(),
-      tipo_sanguineo: String(dados.tipo_sanguineo_extra || "").trim()
+      tipo_sanguineo: String(dados.tipo_sanguineo_extra || "").trim(),
+      tem_filhos: String(dados.tem_filhos || "").trim(),
+      quantidade_filhos: dados.tem_filhos === "sim" ? String(dados.quantidade_filhos || "") : "0",
+      filhos
     })
   };
 }
@@ -170,12 +188,9 @@ function initCamposDinamicosFamilia() {
   });
 
   quantidadeFilhos.addEventListener("input", function () {
-    const quantidadeInformada = parseInt(this.value, 10) || 0;
-    const quantidade = Math.min(quantidadeInformada, 20);
-
-    if (quantidadeInformada > 20) {
-      this.value = "20";
-    }
+    const quantidadeInformada = Number(this.value);
+    const quantidade = Number.isInteger(quantidadeInformada) && quantidadeInformada >= 1 && quantidadeInformada <= 20
+      ? quantidadeInformada : 0;
 
     camposFilhos.innerHTML = "";
 
@@ -193,17 +208,17 @@ function initCamposDinamicosFamilia() {
         <h4 class="family_child_title">Filho ${i}</h4>
         <div class="form_grid">
           <label class="field">
-            <span>Nome do filho ${i}:</span>
+            <span>Nome do filho ${i}:*</span>
             <input type="text" name="nome_filho_${i}" placeholder="Digite o nome">
           </label>
 
           <label class="field">
-            <span>Data de nascimento:</span>
+            <span>Data de nascimento:*</span>
             <input type="date" name="nascimento_filho_${i}">
           </label>
 
           <label class="field">
-            <span>Sexo:</span>
+            <span>Sexo:*</span>
             <select name="sexo_filho_${i}">
               <option value="" selected disabled>SELECIONE</option>
               <option value="Masculino">Masculino</option>
@@ -260,6 +275,37 @@ async function carregarIgrejasParaSelect() {
     setStatusMembro("Erro inesperado ao carregar a lista de igrejas.", "error");
   }
 }
+
+const campoCep = formMembro.querySelector('[name="cep"]');
+
+campoCep.addEventListener("input", (event) => {
+  const digitos = event.target.value.replace(/\D/g, "").slice(0, 8);
+  event.target.value = digitos.replace(/^(\d{5})(\d)/, "$1-$2");
+});
+
+// Os dois campos aceitam telefone fixo (10 dígitos) ou celular (11 dígitos).
+formMembro.querySelectorAll('[name="telefone"], [name="celular"]').forEach((campo) => {
+  campo.addEventListener("input", (event) => {
+    let valor = event.target.value.replace(/\D/g, "").slice(0, 11);
+    const tamanhoPrefixo = valor.length === 11 ? 5 : 4;
+
+    valor = valor.replace(/^(\d{2})(\d)/, "($1) $2");
+    const separador = new RegExp(`(\\d{${tamanhoPrefixo}})(\\d)`);
+    event.target.value = valor.replace(separador, "$1-$2");
+  });
+});
+
+campoCpf.addEventListener("input", (event) => {
+  let valor = event.target.value;
+
+  valor = valor.replace(/\D/g, "").slice(0, 11);
+
+  valor = valor.replace(/^(\d{3})(\d)/, "$1.$2");
+  valor = valor.replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3");
+  valor = valor.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/, "$1.$2.$3-$4");
+
+  event.target.value = valor;
+});
 
 formMembro.addEventListener("submit", async (event) => {
   event.preventDefault();

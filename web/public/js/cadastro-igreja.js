@@ -58,8 +58,8 @@ function mapearDadosFormulario(dados) {
     cidade: String(dados.cidade || "").trim(),
     uf: String(dados.uf || "").trim().toUpperCase(),
     numero: String(dados.numeroEndereco || "").trim().toUpperCase(),
-    cep: String(dados.cep || "").trim(),
-    telefone: String(dados.telefone.replace(/\D/g, "") || "").trim(),
+    cep: String(dados.cep || "").replace(/\D/g, ""),
+    telefone: String(dados.telefone || "").replace(/\D/g, ""),
     presidente_local: String(dados.presidente_local || "").trim(),
     data_fundacao: String(dados.data_fundacao || "").trim(),
     email: String(dados.email || "").trim(),
@@ -120,6 +120,14 @@ campoCnpj.addEventListener("blur", () => {
 
 
 //====
+// Máscara do CEP: oito dígitos, com hífen apenas na exibição.
+const campoCep = form.querySelector('[name="cep"]');
+
+campoCep.addEventListener("input", (event) => {
+  const digitos = event.target.value.replace(/\D/g, "").slice(0, 8);
+  event.target.value = digitos.replace(/^(\d{5})(\d)/, "$1-$2");
+});
+
 //=== Mascara para o campo telefone ou celular
 const campoTelefone = document.querySelector('[name="telefone"]');
 

@@ -39,13 +39,13 @@
                     </label>
 
                     <label class="field field_full">
-                        <span>Nome completo:</span>
+                        <span>Nome completo:*</span>
                         <input type="text" name="nome" placeholder="Digite o nome completo">
                     </label>
 
                     <label class="field">
-                        <span>CPF:</span>
-                        <input type="text" name="cpf" placeholder="000.000.000-00">
+                        <span>CPF:*</span>
+                        <input type="text" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14">
                     </label>
 
                     <label class="field">
@@ -59,12 +59,12 @@
                     </label>
 
                     <label class="field">
-                        <span>Data de Nascimento:</span>
+                        <span>Data de Nascimento:*</span>
                         <input type="date" name="data_nascimento">
                     </label>
 
                     <label class="field">
-                        <span>Sexo:</span>
+                        <span>Sexo:*</span>
                         <select name="sexo">
                             <option value="" selected disabled>SELECIONE</option>
                             <option>Masculino</option>
@@ -104,26 +104,26 @@
                     </label>
                     
                     <label class="field">
-                        <span>Estado Civil:</span>
+                        <span>Estado Civil:*</span>
                         <select name="estado_civil">
                             <option value="" selected disabled>SELECIONE</option>
-                            <option>Solteiro(a)</option>
-                            <option>Casado(a)</option>
-                            <option>Divorciado(a)</option>
-                            <option>Viuvo(a)</option>
-                            <option>Separado(a)</option>
-                            <option>Desquitado(a)</option>
+                            <option value="solteiro">Solteiro(a)</option>
+                            <option value="casado">Casado(a)</option>
+                            <option value="divorciado">Divorciado(a)</option>
+                            <option value="viuvo">Viuvo(a)</option>
+                            <option value="separado">Separado(a)</option>
+                            <option value="desquitado">Desquitado(a)</option>
                         </select>
                     </label>
 
                     <label class="field">
                         <span>Telefone 1</span>
-                        <input type="text" name="telefoneOne" placeholder="(00) 0000-0000 ou (00) 00000-0000">
+                        <input type="text" name="telefone" inputmode="numeric" maxlength="15" placeholder="(00) 0000-0000 ou (00) 00000-0000">
                     </label>
 
                     <label class="field">
                         <span>Telefone 2</span>
-                        <input type="text" name="telefoneTwo" placeholder="(00) 0000-0000 ou (00) 00000-0000">
+                        <input type="text" name="celular" inputmode="numeric" maxlength="15" placeholder="(00) 0000-0000 ou (00) 00000-0000">
                     </label>
 
                     <label class="field">
@@ -137,33 +137,45 @@
                     </label>
 
                     <label class="field">
-                        <span>Status:</span>
+                        <span>Status:*</span>
                         <select name="status">
-                            <option>Ativo</option>
-                            <option>Inativo</option>
-                            <option>Congregado</option>
-                            <option>Visitante</option>
+                            <option value="" selected disabled>SELECIONE</option>
+                            <option value = "ativo"> Ativo</option>
+                            <option value = "inativo"> Inativo</option>
+                            <option value = "pendente"> Pendente</option>
+                            <!-- <option>Congregado</option>
+                            <option>Visitante</option> -->
                         </select>
                     </label>
 
                     <label class="field">
-                        <span>Ministerio::</span>
+                        <span>Ministerio:</span>
                         <input type="text" name="ministerio_extra" placeholder="Ex: Louvor, Jovens">
                     </label>
 
                     <label class="field">
-                        <span>Cargo:</span>
-                        <input type="text" name="cargo" placeholder="Ex: Membro, Diacono, Auxiliar">
+                        <span>Cargo:*</span>
+                        <select name="cargo">
+                            <option value="" selected disabled>SELECIONE</option>
+                            <option value="pastor">Pastor(a)</option>
+                            <option value="evangelista">Evangelista</option>
+                            <option value="presbitero">Presbítero(a)</option>
+                            <option value="diacono">Diácono/Diaconisa</option>
+                            <option value="trabalhador">Trabalhador(a)</option>
+                            <option value="missionario">Missionário(a)</option>
+                            <option value="auxiliar">Auxiliar</option>
+                            <option value="membro">Membro</option>
+                        </select>
                     </label>
 
                     <label class="field">
                         <span>Escolaridade:</span>
                         <select name="escolaridade">
                             <option value="" selected disabled>SELECIONE</option>
-                            <option>Não Informado</option>
-                            <option>Fundamental</option>
-                            <option>Médio</option>
-                            <option>Superior</option>
+                            <option value="nao_informado">Não Informado</option>
+                            <option value="fundamental">Fundamental</option>
+                            <option value="medio">Médio</option>
+                            <option value="superior">Superior</option>
                         </select>
                     </label>
 
@@ -174,7 +186,7 @@
 
                     <label class="field ">
                         <span>CEP</span>
-                        <input type="text" name="cep" placeholder="00000000">
+                        <input type="text" name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000">
                     </label>
 
                     <label class="field ">
@@ -212,7 +224,7 @@
 
                          <label class="field">
                         <span>A (o) cônjugue é cristã(o)</span>
-                        <select id="tem_filhos">
+                        <select id="conjuge_cristao">
                             <option value="" selected disabled>SELECIONE</option>
                             <option value="sim">Sim</option>
                             <option value="nao">Não</option>
@@ -240,8 +252,8 @@
                     </label>
 
                     <label class="field">
-                        <span>Tem filhos?</span>
-                        <select id="tem_filhos">
+                        <span>Tem filhos?*</span>
+                        <select id="tem_filhos" name="tem_filhos">
                             <option value="" selected disabled>SELECIONE</option>
                             <option value="sim">Sim</option>
                             <option value="nao">Não</option>
@@ -250,8 +262,8 @@
 
                     <div id="quantidade_filhos_box" class="field" hidden>
                         <label class="field">
-                            <span>Quantos filhos?</span>
-                            <input type="number" id="quantidade_filhos" min="1" max="20">
+                            <span>Quantos filhos?*</span>
+                            <input type="number" id="quantidade_filhos" name="quantidade_filhos" min="1" max="20" step="1">
                         </label>
                     </div>
 

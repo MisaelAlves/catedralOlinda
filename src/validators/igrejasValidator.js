@@ -73,13 +73,12 @@ function validarIgreja(dados) {
 
   if (!dados.cep || String(dados.cep).trim() === '') {
     validation.add('cep', 'CEP é obrigatorio.', 'required');
-  } 
-  // else {
-  //   const cep = somenteDigitos(dados.cep);
-  //   if (cep.length !== 8) {
-  //     validation.add('cep', 'CEP deve ter 8 digitos.', 'invalid_format');
-  //   }
-  // }
+  } else {
+    const cep = somenteDigitos(dados.cep);
+    if (cep.length !== 8) {
+      validation.add('cep', 'CEP deve ter 8 digitos.', 'invalid_format');
+    }
+  }
 
   if (!dados.data_fundacao || String(dados.data_fundacao).trim() === '') {
     validation.add('data_fundacao', 'Data da fundacao e obrigatoria.', 'required');
