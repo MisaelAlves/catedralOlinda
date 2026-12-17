@@ -1,8 +1,8 @@
 # Catedral em Olinda — Gestão de Membros
 
-Aplicativo desktop desenvolvido para apoiar a secretaria da Assembleia de Deus Catedral em Olinda no cadastro e na consulta de membros, igrejas e congregações.
+Aplicativo desktop desenvolvido para apoiar a secretaria da Assembleia no cadastro e na consulta de membros, igrejas e congregações.
 
-O sistema centraliza informações pessoais, contatos e dados eclesiásticos dos membros, vinculando cada cadastro a uma igreja. Os dados são armazenados localmente em um banco SQLite.
+O sistema centraliza informações, contatos e dados eclesiásticos dos membros, vinculando cada cadastro a uma igreja. Os dados são armazenados localmente em um banco SQLite.
 
 ## Dados do software
 
@@ -94,5 +94,5 @@ Durante o desenvolvimento, o arquivo é criado em `dadosBD/database.db`. A confi
 O banco e a pasta `node_modules` não são versionados. Ao clonar o projeto, instale as dependências e execute o aplicativo para criar um banco local vazio. Para preservar os cadastros, mantenha cópias de segurança do banco com o aplicativo fechado.
 
 ## Testes
-
-O projeto ainda não possui uma suíte de testes automatizados configurada. O comando `npm test` permanece com a mensagem padrão de teste não definido.
+ 
+ ... Trabalhando nisso ainda kkk 
