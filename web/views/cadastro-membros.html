@@ -163,9 +163,14 @@
                             <option value="diacono">Diácono/Diaconisa</option>
                             <option value="trabalhador">Trabalhador(a)</option>
                             <option value="missionario">Missionário(a)</option>
-                            <option value="auxiliar">Auxiliar</option>
+                            <option value="Congregado">Congregado</option>
                             <option value="membro">Membro</option>
                         </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Data de bastismo:</span>
+                        <input type="date" id="data_batismo">
                     </label>
 
                     <label class="field">
@@ -232,8 +237,13 @@
                     </label>
 
                     <label class="field">
+                        <span>Data de Casamento:</span>
+                        <input type="date" id="data_casamento">
+                    </label>
+
+                    <label class="field">
                         <span>Data Nascimento do cônjuge:</span>
-                        <input type="text" id="data_nascimento_conjuge">
+                        <input type="date" id="data_nascimento_conjuge">
                     </label>
 
                     <label class="field">
@@ -320,6 +330,7 @@
         </section>
     </main>
     <script src="../public/js/module-frame.js"></script>
+    <script src="../public/js/cadastro-sucesso.js"></script>
     <script src="../public/js/cadastro-membros.js"></script>
 </body>
 </html>

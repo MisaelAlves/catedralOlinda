@@ -1317,3 +1317,28 @@ body.dark .feature_icon {
         border-radius: 20px;
     }
 }
+.cadastro_sucesso_modal {
+    margin: auto;
+    width: min(420px, calc(100vw - 40px));
+    box-sizing: border-box;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.cadastro_sucesso_modal::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.cadastro_sucesso_modal h2 {
+    margin: 0 0 24px;
+    font-size: 1.3rem;
+}
+
+.cadastro_sucesso_modal .btn {
+    min-width: 100px;
+}

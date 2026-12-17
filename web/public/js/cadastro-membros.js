@@ -329,7 +329,7 @@ formMembro.addEventListener("submit", async (event) => {
   try {
     const resposta = await electronAPI.membros.criar(payload);
 
-    if (!resposta.ok) {
+    if (resposta.ok !== true) {
       const mensagemValidacao = applyValidationFeedbackMembro(resposta.validation);
       const mensagemErro = mensagemValidacao || resposta.erro;
       setStatusMembro(mensagemErro || "Nao foi possivel salvar o membro.", "error");
@@ -338,6 +338,7 @@ formMembro.addEventListener("submit", async (event) => {
 
     setStatusMembro(`Membro salvo com sucesso. ID gerado: ${resposta.data.id}`, "success");
     limparFormularioCompleto();
+    window.exibirSucessoCadastro("Membro cadastrado com sucesso!");
   } catch (error) {
     console.error(error);
     setStatusMembro("Ocorreu um erro inesperado ao enviar o cadastro do membro.", "error");

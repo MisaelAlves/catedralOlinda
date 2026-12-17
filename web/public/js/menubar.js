@@ -334,6 +334,11 @@ window.addEventListener("resize", () => {
 });
 
 window.addEventListener("message", (event) => {
+    if (event.source === moduleFrame.contentWindow && event.origin === window.location.origin && event.data?.type === "cadastro-confirmado") {
+        setActiveView("dashboard");
+        return;
+    }
+
     if (!event.data || event.data.type !== "module-height") {
         return;
     }

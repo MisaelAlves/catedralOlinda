@@ -94,7 +94,7 @@ function validarMembro(dados) {
     validation.add('status', 'Status invalido.', 'invalid_value');
   }
 
-  if (dados.cargo && !['pastor', 'evangelista', 'presbitero', 'diacono', 'trabalhador', 'missionario', 'auxiliar', 'membro'].includes(String(dados.cargo))) {
+  if (dados.cargo && !['pastor', 'evangelista', 'presbitero', 'diacono', 'trabalhador', 'missionario', 'congregado', 'membro'].includes(String(dados.cargo))) {
     validation.add('cargo', 'Cargo invalido.', 'invalid_value');
   }
 

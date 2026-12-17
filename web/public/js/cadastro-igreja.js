@@ -175,7 +175,7 @@ form.addEventListener("submit", async (event) => {
   try {
     const resposta = await electronAPI.igrejas.criar(payload);
 
-    if (!resposta.ok) {
+    if (resposta.ok !== true) {
       const mensagemValidacao = applyValidationFeedback(resposta.validation);
       const mensagemErro = mensagemValidacao || resposta.erro;
       setStatus(mensagemErro || "Nao foi possivel salvar o cadastro.", "error");
@@ -184,6 +184,7 @@ form.addEventListener("submit", async (event) => {
 
     setStatus(`Cadastro salvo com sucesso. ID gerado: ${resposta.data.id}`, "success");
     form.reset();
+    window.exibirSucessoCadastro("Igreja cadastrada com sucesso!");
   } catch (error) {
     console.error(error);
     setStatus("Ocorreu um erro inesperado ao enviar o cadastro.", "error");
