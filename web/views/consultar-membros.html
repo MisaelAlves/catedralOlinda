@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- evitar ataques de Cross Site Scripting (injeção de dados) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+    <link rel="stylesheet" href="../public/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../public/css/menubar.css">
+    <link rel="stylesheet" href="../public/css/cadastro-igreja.css">
+    <title>Consultar membros</title>
+</head>
+<body class="light module_document">
+    <main class="module_document_shell">
+        <article class="module_card module_intro">
+            <div>
+                <p class="eyebrow">Modulo 4</p>
+                <h2>Consultar membros</h2>
+                <p class="section_text">Tela preparada para buscas e exibicao de membros cadastrados.</p>
+            </div>
+            <span class="module_tag">Consulta SPA</span>
+        </article>
+
+        <section class="search_layout">
+            <article class="form_card">
+                <div class="toolbar">
+                    <label class="field">
+                        <span>Nome do membro</span>
+                        <input type="text" id="filtro_membro_nome" placeholder="Digite um nome">
+                    </label>
+
+                    <label class="field">
+                        <span>Ministerio</span>
+                        <input type="text" id="filtro_membro_ministerio" placeholder="Ex: Jovens">
+                    </label>
+
+                    <label class="field">
+                        <span>Status</span>
+                        <select id="filtro_membro_status">
+                            <option>Todos</option>
+                            <option>Ativo</option>
+                            <option>Inativo</option>
+                            <option>Congregado</option>
+                            <option>Visitante</option>
+                        </select>
+                    </label>
+
+                    <div class="toolbar_actions">
+                        <button type="button" class="btn btn-secondary" id="limpar_consulta_membro">Limpar filtro</button>
+                        <button type="button" class="btn btn-primary" id="executar_consulta_membro">Consultar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="table_card">
+                <div class="table_header">
+                    <h3>Lista de membros</h3>
+                    <span id="resultado_membros_meta">Carregando registros...</span>
+                </div>
+
+                <p id="consulta_membros_status" class="form_status" aria-live="polite"></p>
+
+                <div class="table_mock" id="lista_membros">
+                    <div class="table_row table_head">
+                        <span>Nome</span>
+                        <span>Ministerio</span>
+                        <span>Telefone</span>
+                        <span>Status</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="../public/js/module-frame.js"></script>
+    <script src="../public/js/consultar-membros.js"></script>
+</body>
+</html>

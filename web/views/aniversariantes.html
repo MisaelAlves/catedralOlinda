@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <!-- evitar ataques de Cross Site Scripting (injeção de dados) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'">
+    <link rel="stylesheet" href="../public/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../public/css/menubar.css">
+    <title>Aniversariantes</title>
+</head>
+<body class="light module_document">
+    <main class="module_document_shell">
+        <article class="module_card module_intro">
+            <div>
+                <p class="eyebrow">Modulo 6</p>
+                <h2>Aniversariantes</h2>
+                <p class="section_text">Painel preparado para exibir aniversarios do dia, semana e mes.</p>
+            </div>
+            <span class="module_tag">Consulta SPA</span>
+        </article>
+
+        <section class="birthday_board">
+            <article class="birthday_column">
+                <h3>Hoje</h3>
+                <div class="birthday_item">
+                    <strong>Maria da Silva</strong>
+                    <span>Ministerio de Louvor</span>
+                </div>
+                <div class="birthday_item">
+                    <strong>Joao Souza</strong>
+                    <span>Diaconato</span>
+                </div>
+            </article>
+
+            <article class="birthday_column">
+                <h3>Semana</h3>
+                <div class="birthday_item">
+                    <strong>Ana Lima</strong>
+                    <span>Departamento Infantil</span>
+                </div>
+                <div class="birthday_item">
+                    <strong>Carlos Ferreira</strong>
+                    <span>Jovens</span>
+                </div>
+            </article>
+
+            <article class="birthday_column">
+                <h3>Mes</h3>
+                <div class="birthday_item">
+                    <strong>16 aniversariantes</strong>
+                    <span>Visualizacao mensal para planejamento e homenagens.</span>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="../public/js/module-frame.js"></script>
+</body>
+</html>

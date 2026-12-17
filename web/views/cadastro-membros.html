@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- evitar ataques de Cross Site Scripting (injeção de dados) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' blob: data:;">
+    <link rel="stylesheet" href="../public/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../public/css/menubar.css">
+    <link rel="stylesheet" href="../public/css/cadastro-membros.css">
+    <title>Cadastro membros</title>
+</head>
+<body class="light module_document">
+    <main class="module_document_shell">
+        <article class="module_card module_intro">
+            <div>
+                <p class="eyebrow">Modulo 2</p>
+                <h2>Cadastro membros</h2>
+                <p class="section_text">
+                    Tela dedicada ao cadastramento completo dos membros da igreja.
+                </p>
+            </div>
+            <span class="module_tag">Formulario SPA</span>
+        </article>
+
+        <section class="form_layout">
+            <article class="form_card">
+                <div class="section_heading">
+                    <h3>Dados do membro</h3>
+                    <p class="section_text">Use esta tela para inserir ou atualizar o cadastro.</p>
+                </div>
+
+                <form id="cadastro_membro" class="form_grid">
+                    <label class="field field_full">
+                        <span>Igreja:*</span>
+                        <select name="igreja_id" id="membro_igreja_id" >
+                            <option value="" selected disabled> SELECIONE A IGREJA</option>
+                        </select>
+                    </label>
+
+                    <label class="field field_full">
+                        <span>Nome completo:</span>
+                        <input type="text" name="nome" placeholder="Digite o nome completo">
+                    </label>
+
+                    <label class="field">
+                        <span>CPF:</span>
+                        <input type="text" name="cpf" placeholder="000.000.000-00">
+                    </label>
+
+                    <label class="field">
+                        <span>Identidade:</span>
+                        <input type="text" name="rg" placeholder="000000000">
+                    </label>
+
+                    <label class="field">
+                        <span>Orgao Emissor:</span>
+                        <input type="text" name="orgao_emissor_extra" placeholder="Digite o orgao emissor">
+                    </label>
+
+                    <label class="field">
+                        <span>Data de Nascimento:</span>
+                        <input type="date" name="data_nascimento">
+                    </label>
+
+                    <label class="field">
+                        <span>Sexo:</span>
+                        <select name="sexo">
+                            <option value="" selected disabled>SELECIONE</option>
+                            <option>Masculino</option>
+                            <option>Feminino</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Tipo Sanguíneo:</span>
+                        <select name="tipo_sanguineo">
+                            <option value="" selected disabled>SELECIONE</option>
+                            <option>Não Informado</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Titulo de Eleitor:</span>
+                        <input type="text" name="titulo_eleitor" placeholder="Digite o titulo Eleitor">
+                    </label>
+
+                    <label class="field">
+                        <span>Zona Eleitoral:</span>
+                        <input type="text" name="zona_eleitoral" placeholder="Digite a zona eleitoral">
+                    </label>
+
+                    <label class="field">
+                        <span>Seção Eleitoral:</span>
+                        <input type="text" name="secao_eleitoral" placeholder="Digite a seção eleitoral">
+                    </label>
+                    
+                    <label class="field">
+                        <span>Estado Civil:</span>
+                        <select name="estado_civil">
+                            <option value="" selected disabled>SELECIONE</option>
+                            <option>Solteiro(a)</option>
+                            <option>Casado(a)</option>
+                            <option>Divorciado(a)</option>
+                            <option>Viuvo(a)</option>
+                            <option>Separado(a)</option>
+                            <option>Desquitado(a)</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Telefone 1</span>
+                        <input type="text" name="telefoneOne" placeholder="(00) 0000-0000 ou (00) 00000-0000">
+                    </label>
+
+                    <label class="field">
+                        <span>Telefone 2</span>
+                        <input type="text" name="telefoneTwo" placeholder="(00) 0000-0000 ou (00) 00000-0000">
+                    </label>
+
+                    <label class="field">
+                        <span>Cidade de Nascimento</span>
+                        <input type="text" name="cidade_nascimento" placeholder="Cidade Nascimento">
+                    </label>
+
+                    <label class="field">
+                        <span>UF de Nascimento</span>
+                        <input type="text" name="uf_nascimento" placeholder="UF nascimento">
+                    </label>
+
+                    <label class="field">
+                        <span>Status:</span>
+                        <select name="status">
+                            <option>Ativo</option>
+                            <option>Inativo</option>
+                            <option>Congregado</option>
+                            <option>Visitante</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Ministerio::</span>
+                        <input type="text" name="ministerio_extra" placeholder="Ex: Louvor, Jovens">
+                    </label>
+
+                    <label class="field">
+                        <span>Cargo:</span>
+                        <input type="text" name="cargo" placeholder="Ex: Membro, Diacono, Auxiliar">
+                    </label>
+
+                    <label class="field">
+                        <span>Escolaridade:</span>
+                        <select name="escolaridade">
+                            <option value="" selected disabled>SELECIONE</option>
+                            <option>Não Informado</option>
+                            <option>Fundamental</option>
+                            <option>Médio</option>
+                            <option>Superior</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Profissão:</span>
+                        <input type="text" name="profissao" placeholder="Ex:Advogado, Dona do lar, Engenheiro">
+                    </label>
+
+                    <label class="field ">
+                        <span>CEP</span>
+                        <input type="text" name="cep" placeholder="00000000">
+                    </label>
+
+                    <label class="field ">
+                        <span>Endereço:</span>
+                        <input type="text" name="endereco" placeholder="Digite o seu endereço">
+                    </label>
+
+                    <label class="field ">
+                        <span>Número:</span>
+                        <input type="text" name="numeroEndereco" placeholder="Digite o número do seu endereço">
+                    </label>
+
+                    <label class="field ">
+                        <span>Bairro:</span>
+                        <input type="text" name="bairro" placeholder="Digite o seu  Bairro">
+                    </label>
+
+                    <label class="field ">
+                        <span>Cidade:</span>
+                        <input type="text" name="cidade" placeholder="Digite sua Cidade">
+                    </label>
+
+                    <label class="field ">
+                        <span>Estado:</span>
+                        <input type="text" name="uf" placeholder="UF">
+                    </label>
+
+                    <!--
+                    CONJUGUE
+                    -->
+                    <label class="field">
+                        <span>Nome do cônjuge:</span>
+                        <input type="text" id="nome_conjuge">
+                    </label>
+
+                         <label class="field">
+                        <span>A (o) cônjugue é cristã(o)</span>
+                        <select id="tem_filhos">
+                            <option value="" selected disabled>SELECIONE</option>
+                            <option value="sim">Sim</option>
+                            <option value="nao">Não</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Data Nascimento do cônjuge:</span>
+                        <input type="text" id="data_nascimento_conjuge">
+                    </label>
+
+                    <label class="field">
+                        <span>Cidade do cônjuge:</span>
+                        <input type="text" id="cidade_nasc_conjuge">
+                    </label>
+                    
+                    <label class="field">
+                        <span>UF do cônjuge:</span>
+                        <input type="text" id="uf_nasc_conjuge">
+                    </label>
+
+                    <label class="field">
+                        <span>Email do cônjuge:</span>
+                        <input type="email" id="email_conjuge">
+                    </label>
+
+                    <label class="field">
+                        <span>Tem filhos?</span>
+                        <select id="tem_filhos">
+                            <option value="" selected disabled>SELECIONE</option>
+                            <option value="sim">Sim</option>
+                            <option value="nao">Não</option>
+                        </select>
+                    </label>
+
+                    <div id="quantidade_filhos_box" class="field" hidden>
+                        <label class="field">
+                            <span>Quantos filhos?</span>
+                            <input type="number" id="quantidade_filhos" min="1" max="20">
+                        </label>
+                    </div>
+
+                    <div id="campos_filhos" class="form_grid field_full family_children" hidden></div>
+
+                    <label class="field field_full">
+                        <span>Observacoes</span>
+                        <textarea rows="4" name="observacao" placeholder="Informacoes adicionais do membro"></textarea>
+                    </label>
+
+                    <label class="field field_full">
+                        <span>Foto do membro</span>
+
+                        <div class="foto_field">
+                            <div class="foto_avatar" id="foto_preview">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <div class="foto_info">
+                                <p class="foto_text">Selecione uma imagem para o membro</p>
+                                <p class="foto_hint">PNG ou JPG até 5MB</p>
+
+                                <button type="button" class="btn btn-secondary" id="btn_foto">
+                                    <i class="fa-solid fa-upload"></i>
+                                    Escolher imagem
+                                </button>
+                            </div>
+
+                            <input type="file" id="foto_membro" name="foto" accept="image/*">
+                        </div>
+                    </label>
+
+                    <div class="form_actions field_full">
+                        <button type="button" id="btn_limpar_membro" class="btn btn-secondary">Limpar</button>
+                        <button type="submit" class="btn btn-primary">Salvar membro</button>
+                    </div>
+
+                    <p id="cadastro_membro_status" class="form_status field_full" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <aside class="module_side">
+                <article class="side_panel">
+                    <h3>Campos principais</h3>
+                    <div class="info_chips">
+                        <span>Nome</span>
+                        <span>Nascimento</span>
+                        <span>Contato</span>
+                        <span>Ministerio</span>
+                        <span>Status</span>
+                    </div>
+                </article>
+            </aside>
+        </section>
+    </main>
+    <script src="../public/js/module-frame.js"></script>
+    <script src="../public/js/cadastro-membros.js"></script>
+</body>
+</html>

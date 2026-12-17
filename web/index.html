@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- evitar ataques de Cross Site Scripting (injeção de dados) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+    <meta name="description" content="Sistema de cadastro e consulta da AD Catedral em Olinda.">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="./public/css/menubar.css">
+    <title>Sistema AD Catedral</title>
+</head>
+<body data-runtime="browser">
+    <header class="window_chrome" id="window_chrome">
+        <div class="window_drag">
+            <div class="window_brand">
+                <img src="./public/img/logoCatedralPretaSemfundo.png" class="window_brand_logo" alt="Logo da AD Catedral em Olinda">
+                <div class="window_brand_text">
+                    <strong id="window_app_name">AD Catedral</strong>
+                    <span id="window_view_name">Painel inicial</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="window_controls">
+            <button class="window_control_btn" id="window_minimize" type="button" aria-label="Minimizar janela">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <button class="window_control_btn" id="window_maximize" type="button" aria-label="Maximizar janela">
+                <i class="fa-regular fa-square" id="window_maximize_icon"></i>
+            </button>
+            <button class="window_control_btn window_control_close" id="window_close" type="button" aria-label="Fechar janela">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="app_shell">
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar_content">
+                <div class="user">
+                    <img src="./public/img/logoCatedral.png" class="user_avatar" alt="Logo da AD Catedral em Olinda">
+
+                    <div class="user_infos">
+                        <strong class="brand_name">AD Catedral</strong>
+                        <span class="item-description">Sistema interno</span>
+                    </div>
+                </div>
+
+                <ul class="side_items">
+                    <li class="side-item active">
+                        <a href="#dashboard" data-view="dashboard">
+                            <i class="fa-solid fa-house"></i>
+                            <span class="item-description">Painel inicial</span>
+                        </a>
+                    </li>
+
+                    <li class="side-item">
+                        <a href="#cadastro-igreja" data-view="cadastro-igreja">
+                            <i class="fa-solid fa-church"></i>
+                            <span class="item-description">Cadastro de igreja</span>
+                        </a>
+                    </li>
+
+                    <li class="side-item">
+                        <a href="#cadastro-membros" data-view="cadastro-membros">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span class="item-description">Cadastro membros</span>
+                        </a>
+                    </li>
+
+                    <li class="side-item">
+                        <a href="#consultar-igreja" data-view="consultar-igreja">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span class="item-description">Consultar igreja</span>
+                        </a>
+                    </li>
+
+                    <li class="side-item">
+                        <a href="#consultar-membros" data-view="consultar-membros">
+                            <i class="fa-solid fa-address-book"></i>
+                            <span class="item-description">Consultar membros</span>
+                        </a>
+                    </li>
+
+                    <li class="side-item">
+                        <a href="#outras-consultas" data-view="outras-consultas">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span class="item-description">Outras consultas</span>
+                        </a>
+                    </li>
+
+                    <li class="side-item">
+                        <a href="#aniversariantes" data-view="aniversariantes">
+                            <i class="fa-solid fa-cake-candles"></i>
+                            <span class="item-description">Aniversariantes</span>
+                        </a>
+                    </li>
+
+                    <li class="side-item">
+                        <a href="#sobre" data-view="sobre">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span class="item-description">Sobre</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <button class="open_btn" id="open_btn" type="button" aria-label="Expandir ou recolher menu lateral">
+                    <i class="fa-solid fa-chevron-left open_btn_icon"></i>
+                </button>
+            </div>
+
+            <div class="sidebar_footer">
+                <p class="footer_highlight">Navegacao SPA pronta para formularios e consultas.</p>
+                <span class="footer_reference">AD Catedral em Olinda</span>
+            </div>
+        </nav>
+
+        <main class="page_content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Painel administrativo</p>
+                    <h1 id="page_title">Assembleia de Deus</h1>
+                </div>
+
+                <div class="topbar_actions">
+                    <div class="breadcrumb_chip" id="page_badge">Painel inicial</div>
+                    <button class="toggle" id="theme_toggle" type="button" aria-label="Alternar tema">
+                        <i class="fa-solid fa-sun toggle_icon" id="theme_icon" aria-hidden="true"></i>
+                        <span id="theme_label">Tema claro</span>
+                    </button>
+                </div>
+            </header>
+
+            <section class="spa_views">
+                <section class="spa_view active" id="view-dashboard" data-view="dashboard">
+                    <div class="hero">
+                        <div class="hero_text">
+                            <span class="hero_badge">Gestao organizada da secretaria</span>
+                            <h2>Bem-vindo à AD Catedral</h2>
+                            <p>
+                                Um sistema inteligente para gestão de membros.
+                                Utilize o menu lateral para cadastrar, acessar e consultar informações com agilidade em nossa base de dados.
+                            </p>
+
+                            <div class="hero_actions">
+                                <a href="#cadastro-membros" data-view-link="cadastro-membros" class="btn btn-primary">Abrir cadastro de membros</a>
+                                <a href="#consultar-membros" data-view-link="consultar-membros" class="btn btn-secondary">Abrir consulta de membros</a>
+                            </div>
+
+                            <div class="hero_stats">
+                                <div class="stat_card">
+                                    <strong>Cadastro de Igreja</strong>
+                                    <span>Formulario destinado ao cadastramento da igreja matriz e de suas filiais.</span>
+                                </div>
+                                <div class="stat_card">
+                                    <strong>Cadastro de Membros</strong>
+                                    <span>Formulario para cadastro de membros vinculados às igrejas.</span>
+                                </div>
+                                <div class="stat_card">
+                                    <strong>Outras Consultas</strong>
+                                    <span>Gere relatorios com base nos dados cadastrados em nossa base.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hero_panel">
+                            <div class="hero_logo_wrap">
+                                <img src="./public/img/logoCatedral.png" alt="Logo da igreja" class="hero_logo">
+                            </div>
+
+                            <div class="hero_panel_card">
+                                <p class="panel_label">Modulos disponiveis</p>
+                                <div class="panel_list">
+                                    <span><i class="fa-solid fa-check"></i> Cadastro de igreja</span>
+                                    <span><i class="fa-solid fa-check"></i> Cadastro de membros</span>
+                                    <span><i class="fa-solid fa-check"></i> Consultas e aniversariantes</span>
+                                    <span><i class="fa-solid fa-check"></i> Sobre a igreja e o sistema</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <section class="feature_band">
+                        <article class="feature_card">
+                            <i class="fa-solid fa-layer-group feature_icon"></i>
+                            <h3>Telas organizadas</h3>
+                            <p>Cada modulo fica em um arquivo proprio dentro da pasta de views.</p>
+                        </article>
+
+                        <article class="feature_card">
+                            <i class="fa-solid fa-file-pen feature_icon"></i>
+                            <h3>Carregamento dinamico</h3>
+                            <p>O painel principal continua no index e os modulos entram sob demanda.</p>
+                        </article>
+
+                        <article class="feature_card">
+                            <i class="fa-solid fa-table-list feature_icon"></i>
+                            <h3>Projeto mais limpo</h3>
+                            <p>Fica mais facil manter, editar e crescer o sistema sem um unico arquivo gigante.</p>
+                        </article>
+                    </section>
+                </section>
+
+                <section class="spa_view" id="module_view" data-view="module">
+                    <iframe
+                        id="module_frame"
+                        class="module_frame"
+                        title="Modulo do sistema"
+                        loading="lazy">
+                    </iframe>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="./public/js/menubar.js"></script>
+</body>
+</html>

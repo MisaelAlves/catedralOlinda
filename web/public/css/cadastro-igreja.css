@@ -1,0 +1,43 @@
+.invalido {
+  border: 1px solid red;
+}
+
+.erro {
+  color: red;
+  font-size: 12px;
+}
+
+.form_status {
+  min-height: 24px;
+  font-size: 0.95rem;
+}
+
+.form_status.info {
+  color: #8d6122;
+}
+
+.form_status.success {
+  color: #1d6f42;
+}
+
+.form_status.error {
+  color: #c0392b;
+}
+
+.family_section,
+.family_children {
+  margin-top: 0;
+}
+
+.family_child_block {
+  padding: 18px;
+  border: 1px solid #d9e3f0;
+  border-radius: 16px;
+  background: #f8fbff;
+}
+
+.family_child_title {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  color: #887f1f;
+}

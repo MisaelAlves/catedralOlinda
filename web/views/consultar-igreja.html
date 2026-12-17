@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- evitar ataques de Cross Site Scripting (injeção de dados) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+    <link rel="stylesheet" href="../public/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../public/css/menubar.css">
+    <link rel="stylesheet" href="../public/css/cadastro-igreja.css">
+    <title>Consultar igreja</title>
+</head>
+<body class="light module_document">
+    <main class="module_document_shell">
+        <article class="module_card module_intro">
+            <div>
+                <p class="eyebrow">Modulo 3</p>
+                <h2>Consultar igreja</h2>
+                <p class="section_text">Filtro e listagem para localizar unidades cadastradas.</p>
+            </div>
+            <span class="module_tag">Consulta SPA</span>
+        </article>
+
+        <section class="search_layout">
+            <article class="form_card">
+                <div class="toolbar">
+                    <label class="field">
+                        <span>Nome da igreja</span>
+                        <input type="text" id="filtro_igreja_nome" placeholder="Pesquisar por nome">
+                    </label>
+
+                    <label class="field">
+                        <span>Cidade</span>
+                        <input type="text" id="filtro_igreja_cidade" placeholder="Digite a cidade">
+                    </label>
+
+                    <label class="field">
+                        <span>Status</span>
+                        <select id="filtro_igreja_status">
+                            <option>Todas</option>
+                            <option>Ativa</option>
+                            <option>Inativa</option>
+                        </select>
+                    </label>
+
+                    <div class="toolbar_actions">
+                        <button type="button" class="btn btn-secondary" id="limpar_consulta_igreja">Limpar filtro</button>
+                        <button type="button" class="btn btn-primary" id="executar_consulta_igreja">Consultar</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="table_card">
+                <div class="table_header">
+                    <h3>Resultado da consulta</h3>
+                    <span id="resultado_igrejas_meta">Carregando registros...</span>
+                </div>
+
+                <p id="consulta_igrejas_status" class="form_status" aria-live="polite"></p>
+
+                <div class="table_mock" id="lista_igrejas">
+                    <div class="table_row table_head">
+                        <span>Igreja</span>
+                        <span>Cidade</span>
+                        <span>Dirigente</span>
+                        <span>Status</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="../public/js/module-frame.js"></script>
+    <script src="../public/js/consultar-igreja.js"></script>
+</body>
+</html>
