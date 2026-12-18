@@ -59,7 +59,7 @@ function mapearPayloadMembro(dados) {
       });
     }
   }
-
+// Ajustar o mapeamento no banco para cada campo faltante
   return {
     igreja_id: Number(dados.igreja_id),
     nome: String(dados.nome || "").trim(),
