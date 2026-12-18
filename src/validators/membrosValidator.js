@@ -69,12 +69,12 @@ function validarMembro(dados) {
     }
   }
 
-  if (dados.titulo_eleitor) {
-    const titulo = somenteDigitos(dados.titulo_eleitor);
-    if (titulo.length !== 12) {
-      validation.add('titulo_eleitor', 'Titulo de eleitor deve ter 12 digitos.', 'invalid_format');
-    }
-  }
+  // if (dados.titulo_eleitor) {
+  //   const titulo = somenteDigitos(dados.titulo_eleitor);
+  //   if (titulo.length !== 12) {
+  //     validation.add('titulo_eleitor', 'Titulo de eleitor deve ter 12 digitos.', 'invalid_format');
+  //   }
+  // }
 
   if (!dados.sexo || String(dados.sexo).trim() === '') {
     validation.add('sexo', 'Sexo é obrigatório.', 'required');
